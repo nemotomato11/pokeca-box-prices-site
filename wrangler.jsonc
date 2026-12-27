@@ -2,7 +2,7 @@
   // Cloudflare Workers static assets deployment for the shared price site.
   // The site files live at the repository root; data/latest.json is
   // refreshed periodically and re-fetched by the page every few minutes.
-  "name": "pokeca-box-prices-site",
+  "name": "pokeca-box-prices",
   "compatibility_date": "2026-12-27",
   "assets": {
     "directory": "."
