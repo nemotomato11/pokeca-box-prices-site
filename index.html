@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ポケカBOX買取価格一覧</title>
+<meta name="description" content="ポケモンカード未開封BOXの買取価格を36店舗で比較。シュリンク有り／無し最高値、郵送対応、減額なし、価格推移グラフ、一括売却シミュレーション。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <div class="updated">
+      <div class="updated-label">価格の最終更新</div>
+      <div class="updated-at" id="updatedAt">読み込み中…</div>
+    </div>
+    <div class="top-buttons">
+      <button type="button" id="sellBtn">一括売却</button>
+      <button type="button" id="guideBtn" aria-expanded="false">案内 ▾</button>
+    </div>
+  </div>
+  <div class="sticky-bar">
+    <input type="search" id="search" placeholder="検索（BOX名・型番）" autocomplete="off">
+    <button type="button" id="condBtn" aria-expanded="false">条件 <span id="condCount"></span>▾</button>
+  </div>
+  <div class="panel" id="condPanel" hidden>
+    <label class="check"><input type="checkbox" id="mailOnly"> 郵送対応のみ</label>
+    <label class="check"><input type="checkbox" id="noDedOnly"> 減額なしのみ</label>
+    <label>出典
+      <select id="sourceSel">
+        <option value="">すべて</option>
+        <option value="official_site">公式サイト</option>
+        <option value="x_post">𝕏 X投稿</option>
+      </select>
+    </label>
+    <label>店舗
+      <select id="shopSel"><option value="">すべての店舗</option></select>
+    </label>
+    <label>並び替え
+      <select id="sortSel">
+        <option value="release">発売日が新しい順</option>
+        <option value="priceDesc">価格が高い順</option>
+        <option value="priceAsc">価格が安い順</option>
+        <option value="name">名前順</option>
+      </select>
+    </label>
+    <label>表示密度
+      <select id="densitySel">
+        <option value="standard">標準</option>
+        <option value="compact">コンパクト</option>
+      </select>
+    </label>
+    <button type="button" id="condReset">条件リセット</button>
+    <span class="cond-info" id="condInfo"></span>
+  </div>
+  <div class="panel" id="guidePanel" hidden></div>
+  <div class="panel" id="sellPanel" hidden></div>
+</header>
+
+<main>
+  <h1 class="list-title">BOX買取価格一覧 <span class="list-meta" id="listMeta"></span></h1>
+  <div id="bigMoves"></div>
+  <div id="cards"></div>
+  <p class="empty" id="emptyMsg" hidden>条件に合うBOXがありません。</p>
+  <footer class="foot">
+    <p>価格は情報から36時間で一覧から消えます（アヴィリール郵送は投稿日の23:59まで）。グラフでは期限切れ店舗の線を破線で残します。</p>
+    <p>買取価格は各店舗の公式サイト・X投稿をもとに自動で集めた参考価格です。実際の買取金額は店舗の査定で変わる場合があります。</p>
+  </footer>
+</main>
+
+<button type="button" id="newDataBtn" hidden>新しい価格があります — タップで反映</button>
+<button type="button" id="toTopBtn" hidden aria-label="最上部へ戻る">↑ 最上部へ</button>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
